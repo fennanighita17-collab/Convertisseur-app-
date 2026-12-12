@@ -1,5 +1,5 @@
 {
-  "name": "Convertisseur",
+  "name": "Convertisseur SN",
   "short_name": "Convertisseur",
   "description": "Convert numbers between binary, decimal and other number systems.",
   "start_url": "./index.html",
