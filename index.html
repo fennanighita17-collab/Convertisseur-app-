@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10172D">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertisseur de bases</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eaf3ff;
+  padding: 15px;
+}
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 600px;
+  margin: auto;
+}
+h1 {
+  color: blue;
+  text-align: center;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  background: #0875d1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+#result {
+  background: #e0f7e9;
+  padding: 12px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Convertisseur de Bases</h1>
+<p>Binaire - Décimal - Octal - Hexadécimal</p>
+
+<label>Nombre :</label>
+<input id="number" placeholder="Entrez un nombre">
+
+<label>Base source :</label>
+<select id="source">
+<option value="2">Binaire (2)</option>
+<option value="10">Décimal (10)</option>
+<option value="8">Octal (8)</option>
+<option value="16">Hexadécimal (16)</option>
+</select>
+
+<label>Base cible :</label>
+<select id="target">
+<option value="2">Binaire (2)</option>
+<option value="10">Décimal (10)</option>
+<option value="8">Octal (8)</option>
+<option value="16">Hexadécimal (16)</option>
+</select>
+
+<button onclick="swap()">Inverser les bases</button>
+<button onclick="convert()">Convertir</button>
+
+<p id="result"></p>
+<p id="error" style="color:red"></p>
+
+<h3>Historique :</h3>
+<ul id="history"></ul>
+
+</div>
+
+<script>
+let history = [];
+
+function convert() {
+let n = document.getElementById("number").value.trim();
+let a = Number(document.getElementById("source").value);
+let b = Number(document.getElementById("target").value);
+
+let valid = {
+2: /^[01]+$/,
+8: /^[0-7]+$/,
+10: /^[0-9]+$/,
+16: /^[0-9A-Fa-f]+$/
+};
+
+document.getElementById("error").textContent = "";
+document.getElementById("result").textContent = "";
+
+if (n === "" || !valid[a].test(n)) {
+document.getElementById("error").textContent =
+"Nombre invalide !";
+return;
+}
+
+let decimal = parseInt(n, a);
+
+if (!Number.isSafeInteger(decimal)) {
+document.getElementById("error").textContent =
+"Nombre trop grand !";
+return;
+}
+
+let answer = decimal.toString(b).toUpperCase();
+
+document.getElementById("result").textContent =
+"Résultat : " + answer;
+
+history.unshift(n + " (" + a + ") = " + answer + " (" + b + ")");
+
+document.getElementById("history").innerHTML = "";
+
+history.forEach(function(item) {
+let li = document.createElement("li");
+li.textContent = item;
+document.getElementById("history").appendChild(li);
+});
+}
+
+function swap() {
+let a = document.getElementById("source");
+let b = document.getElementById("target");
+let temp = a.value;
+a.value = b.value;
+b.value = temp;
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error(error));
+  });
+}
+</script>
+</body>
+</html>
